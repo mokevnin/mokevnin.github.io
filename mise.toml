@@ -4,6 +4,7 @@ min_version = "2026.11.5"
 [tools]
 # The deploy workflow builds with this Node too, through mise.
 node = "24.22.1"
+pnpm = "12.26.0"
 hk = "2.11.1"
 pkl = "0.33.0"
 rumdl = "0.3.2"
@@ -14,16 +15,16 @@ osv-scanner = "2.7.1"
 jactionlint = { version = "2.5.0", workflow = "release.yaml" }
 
 [tasks.setup]
-description = "Install npm packages and the git hooks"
-run = ["npm ci", "hk install"]
+description = "Install the packages and the git hooks"
+run = ["pnpm install --frozen-lockfile", "hk install"]
 
 [tasks.serve]
 description = "Serve the site locally with live reload"
-run = "npm run dev"
+run = "pnpm dev"
 
 [tasks.build]
 description = "Build the site into dist/"
-run = "npm run build"
+run = "pnpm build"
 
 [tasks.check]
 description = "Run every check, the same set CI runs"

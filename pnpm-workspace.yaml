@@ -1,0 +1,2 @@
+# package.json pins exact versions, and `pnpm add <pkg>` keeps doing so.
+saveExact: true

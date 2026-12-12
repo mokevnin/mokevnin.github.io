@@ -10,7 +10,7 @@ local fast = new Mapping<String, Step> {
 }
 
 // The files the site is built from.
-local site = List("src/**", "astro.config.mjs", "tsconfig.json", "package.json", "package-lock.json")
+local site = List("src/**", "astro.config.mjs", "tsconfig.json", "package.json", "pnpm-lock.yaml")
 // lychee reads dist/ plus the Markdown files, so a change to either needs a fresh build.
 local linked = site + List("*.md")
 
@@ -18,11 +18,11 @@ local linked = site + List("*.md")
 local all = (fast) {
     ["astro-check"] {
         glob = site
-        check = "npx astro check"
+        check = "pnpm exec astro check"
     }
     ["build"] {
         glob = linked
-        check = "npm run build"
+        check = "pnpm build"
     }
     // Links are checked in the built page, so the ones in src/data and in the layout are covered.
     // Root-relative links resolve against dist/. Absolute links to this site's own top-level files

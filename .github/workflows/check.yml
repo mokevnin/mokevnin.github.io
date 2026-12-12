@@ -34,11 +34,15 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Restore npm cache
+      - name: Locate the pnpm store
+        id: pnpm-store
+        run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the pnpm store
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ~/.npm
-          key: npm-${{ runner.os }}-${{ hashFiles('mise.toml', 'package-lock.json') }}
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: pnpm-${{ runner.os }}-${{ hashFiles('mise.toml', 'pnpm-lock.yaml') }}
 
       - name: Restore lychee cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -47,8 +51,8 @@ jobs:
           key: lychee-${{ github.run_id }}
           restore-keys: lychee-
 
-      - name: Install npm packages
-        run: npm ci
+      - name: Install packages
+        run: pnpm install --frozen-lockfile
 
       # rumdl, typos, betterleaks, jactionlint, astro check, the build, lychee and OSV-Scanner, through hk.
       - name: Run checks
