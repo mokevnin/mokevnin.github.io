@@ -1,2 +1,8 @@
 # package.json pins exact versions, and `pnpm add <pkg>` keeps doing so.
 saveExact: true
+
+# Transitive fixes the parents do not pull in yet (osv-scanner in `mise run check`).
+overrides:
+  # svgo 4.1 (through astro) still asks for css-what ^7; GHSA-2xp8-p559-r942,
+  # GHSA-4x64-245j-54h4 and GHSA-9j36-46c5-8qff are fixed in 8.1.0.
+  css-what@7: ^8.1.0
