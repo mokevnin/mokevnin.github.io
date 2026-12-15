@@ -26,7 +26,7 @@ jobs:
 
       # Only Node and pnpm are needed here; their versions come from mise.toml, as locally and in the checks.
       - name: Setup mise
-        uses: jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b # v5.2.7
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
           install_args: node pnpm
         env:
